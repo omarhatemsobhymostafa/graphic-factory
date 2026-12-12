@@ -10,4 +10,3 @@
     npm run build
 
 الملفات في src/data وsrc/lib هي البيانات والبرومبتات. عدّل فيها عشان تضيف أو تعدّل عنصر.
-"# graphic-factory" 

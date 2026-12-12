@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import Intro from './components/Intro';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Faq from './components/Faq';
+import Footer from './components/Footer';
 import CameraPage from './components/CameraPage';
 import StylesPage from './components/StylesPage';
 import LightPage from './components/LightPage';
@@ -28,15 +32,13 @@ export default function App() {
   return (
     <>
       {!introHidden && <Intro gone={introGone} />}
-      <header className='topbar'><h1 className='brand'>مصنع جرافيك</h1></header>
-      <nav className='tabs'>
-        {TABS.map((t) => (
-          <button key={t.id} className='tab' aria-pressed={t.id === tab} onClick={() => setTab(t.id)}>{t.label}</button>
-        ))}
-      </nav>
+      <Navbar tabs={TABS} active={tab} onChange={setTab} />
+      <Hero />
       <main key={tab} className='page'>
         <Current />
       </main>
+      <Faq />
+      <Footer />
     </>
   );
 }

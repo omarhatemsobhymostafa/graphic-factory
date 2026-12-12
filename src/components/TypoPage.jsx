@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { TYPES, FONTS, buildPrompt } from '../data/typography';
+import { TYPO_IMG } from '../data/images';
 import { cssToObj } from '../lib/utils';
 import CopyButton from './CopyButton';
 
@@ -49,16 +50,13 @@ export default function TypoPage() {
         ))}
       </div>
       <div className='grid'>
-        {TYPES.map((t, i) => {
-          const prevStyle = { background: c, ...cssToObj(t.css(a, b)), fontFamily: f.css };
-          return (
-            <div key={t.ar} className={'card tcard' + (i === sel ? ' active' : '')} onClick={() => setSel(i)}>
-              <div className='tprev' style={prevStyle}>{ok ? word.trim() : 'مرحبا'}</div>
-              <h3>{t.ar}</h3>
-              <p className='tlabel'>{t.en}</p>
-            </div>
-          );
-        })}
+        {TYPES.map((t, i) => (
+          <div key={t.ar} className={'card tcard' + (i === sel ? ' active' : '')} onClick={() => setSel(i)}>
+            <img className='style-img' src={TYPO_IMG[String(i)]} alt={t.ar} loading='lazy' />
+            <h3>{t.ar}</h3>
+            <p className='tlabel'>{t.en}</p>
+          </div>
+        ))}
       </div>
       <div className='prompt-box'>
         <h3>البرومبت</h3>
